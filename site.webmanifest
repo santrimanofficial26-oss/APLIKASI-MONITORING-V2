@@ -1,0 +1,16 @@
+{
+  "name": "Audit Toko · Monitoring Audit Operasional",
+  "short_name": "Audit Toko",
+  "description": "Checklist audit 5 toko, foto bukti, tindak lanjut temuan, evaluasi tiap 10 kunjungan, dan laporan Excel & PDF.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDEEF9",
+  "theme_color": "#4351F5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

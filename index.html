@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Audit Toko · Monitoring Audit Operasional 5 Toko</title>
+
+  <!-- SEO dasar -->
+  <meta name="description" content="Aplikasi monitoring audit operasional toko: checklist 305 item untuk 5 toko, foto bukti, tindak lanjut temuan (CAPA), evaluasi tiap 10 kunjungan, dan laporan Excel & PDF. Data tersimpan di Google Sheets." />
+  <meta name="keywords" content="audit toko, checklist audit, monitoring audit, ISO 14001, CAPA, tindak lanjut temuan, laporan audit, Google Sheets" />
+  <meta name="author" content="Audit Toko" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/" />
+  <meta name="theme-color" content="#4351F5" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn, Telegram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Audit Toko" />
+  <meta property="og:title" content="Audit Toko · Monitoring Audit Operasional 5 Toko" />
+  <meta property="og:description" content="Checklist 305 item, foto bukti, tindak lanjut temuan, evaluasi tiap 10 kunjungan, dan laporan Excel & PDF dalam satu aplikasi." />
+  <meta property="og:url" content="https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/" />
+  <meta property="og:image" content="https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/og-image.png" />
+  <meta property="og:image:secure_url" content="https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Audit Toko: checklist audit 5 toko dengan status OK, NG, dan N/A" />
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Audit Toko · Monitoring Audit Operasional 5 Toko" />
+  <meta name="twitter:description" content="Checklist 305 item, foto bukti, tindak lanjut temuan, evaluasi tiap 10 kunjungan, dan laporan Excel & PDF." />
+  <meta name="twitter:image" content="https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/og-image.png" />
+  <meta name="twitter:image:alt" content="Audit Toko: checklist audit 5 toko dengan status OK, NG, dan N/A" />
+
+  <!-- Ikon & aplikasi di layar utama HP -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Audit Toko" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- Percepat koneksi ke Google Apps Script -->
+  <link rel="preconnect" href="https://script.google.com" />
+  <link rel="preconnect" href="https://script.googleusercontent.com" />
+
+  <!-- Data terstruktur untuk mesin pencari -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Audit Toko",
+    "alternateName": "Aplikasi Monitoring Audit Operasional Toko",
+    "url": "https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/",
+    "description": "Aplikasi monitoring audit operasional toko: checklist 305 item untuk 5 toko, foto bukti, tindak lanjut temuan (CAPA), evaluasi tiap 10 kunjungan, dan laporan Excel & PDF.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "id",
+    "image": "https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/og-image.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" }
+  }
+  </script>
+
+  <style>
+    :root { --primary: #4351F5; --bg: #EDEEF9; --text: #1B1B1B; --muted: #777777; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    body { overflow: hidden; }
+
+    /* Aplikasi Apps Script memenuhi seluruh layar */
+    #app {
+      position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block;
+      background: var(--bg); opacity: 0; transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.is-ready #app { opacity: 1; }
+
+    /* Layar memuat */
+    #loader {
+      position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.is-ready #loader { opacity: 0; pointer-events: none; }
+    .card { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 340px; }
+    .mark { width: 56px; height: 56px; border-radius: 16px; background: var(--primary); color: #fff;
+      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(67, 81, 245, 0.25); }
+    .name { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .hint { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .bar { width: 160px; height: 4px; border-radius: 4px; background: #D8D9E4; overflow: hidden; }
+    .bar span { display: block; width: 40%; height: 100%; border-radius: 4px; background: var(--primary);
+      animation: slide 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    .open { display: none; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .open:hover { background: #3543DC; }
+    body.is-slow .open { display: inline-flex; }
+    body.is-slow .bar { display: none; }
+
+    /* Teks untuk mesin pencari & pembaca layar, tidak tampil di layar */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #app, #loader { transition: none; }
+      .bar span { animation: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sr-only">
+    <h1>Audit Toko: monitoring audit operasional 5 toko</h1>
+    <p>Checklist 305 item pemeriksaan untuk 5 toko dan 8 area, foto bukti temuan, register tindak lanjut (CAPA),
+      evaluasi kepatuhan setiap 10 kunjungan, deteksi masalah berulang, dan laporan Excel serta PDF.
+      Akses berdasarkan peran: Owner, Auditor, PIC Toko, dan Manajemen. Data tersimpan di Google Sheets dan Google Drive.</p>
+  </header>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="card">
+      <span class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+          <path d="m9 14 2 2 4-4" />
+        </svg>
+      </span>
+      <p class="name">Audit Toko</p>
+      <p id="loader-text" class="hint">Memuat aplikasi…</p>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <a id="open-direct" class="open" target="_blank" rel="noopener">
+        Buka di tab baru
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+      </a>
+    </div>
+  </div>
+
+  <iframe
+    id="app"
+    title="Audit Toko"
+    allow="clipboard-read; clipboard-write; camera; fullscreen"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  <noscript>
+    <p style="position:fixed;inset:auto 0 24px;text-align:center;font-size:14px">
+      Aktifkan JavaScript, atau
+      <a href="https://script.google.com/macros/s/AKfycbzY21aVO22v0dkZcqc_EkS5uWY8oI2f2jq8c4mqqI3Q9lX5OxhCO-Em93a00If5CqQCHg/exec">buka aplikasi langsung</a>.
+    </p>
+  </noscript>
+
+  <script>
+    // URL Web App Google Apps Script (Terapkan → Kelola deployment → URL aplikasi web)
+    var APP_URL = "https://script.google.com/macros/s/AKfycbzY21aVO22v0dkZcqc_EkS5uWY8oI2f2jq8c4mqqI3Q9lX5OxhCO-Em93a00If5CqQCHg/exec";
+
+    (function () {
+      var frame = document.getElementById("app");
+      var direct = document.getElementById("open-direct");
+      direct.href = APP_URL;
+
+      var ready = false;
+      frame.addEventListener("load", function () {
+        ready = true;
+        document.body.classList.add("is-ready");
+      });
+
+      // Koneksi lambat atau aplikasi gagal tampil di iframe: tawarkan buka langsung
+      setTimeout(function () {
+        if (ready) return;
+        document.body.classList.add("is-slow");
+        document.getElementById("loader-text").textContent =
+          "Aplikasi belum tampil. Periksa koneksi internet, atau buka aplikasi di tab baru.";
+      }, 15000);
+
+      frame.src = APP_URL;
+    })();
+  </script>
+</body>
+</html>

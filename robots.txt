@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santrimanofficial26-oss.github.io/APLIKASI-MONITORING-V2/sitemap.xml
